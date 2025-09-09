@@ -6,8 +6,7 @@
             <div class="card-title">Tambah Role</div>
         </div>
         <div class="card-body">
-
-            <form action="{{ route('role.store') }}" method="post">
+            <form action="{{ route('roles.store') }}" method="post">
                 @csrf
                 <label for="" class="form-label">Nama </label>
                 <input type="text" class="form-control" name="name">

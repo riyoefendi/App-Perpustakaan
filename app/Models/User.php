@@ -23,6 +23,16 @@ class User extends Authenticatable
         'password',
     ];
 
+    public function roles()
+    {
+        return $this->belongsToMany(Roles::class, 'user_roles');
+    }
+
+    public function hasRoles($roles)
+    {
+        return $this->roles()->whereIn('name', $roles)->isNotEmpty();
+    }
+
     /**
      * The attributes that should be hidden for serialization.
      *

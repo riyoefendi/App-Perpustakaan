@@ -18,7 +18,7 @@
                     @php
                         $no = 1;
                     @endphp
-                    @foreach ($roles as $item)
+                    @foreach ($role as $item)
                         <tr>
                             <td>{{ $no++ }} </td>
                             <td>{{ $item->name }} </td>

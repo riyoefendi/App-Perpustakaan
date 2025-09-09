@@ -16,11 +16,11 @@
                 </ul>
             </div>
             {{-- akhir debugging --}}
-            <form action="{{ route('role.update', $edit->id) }}" method="post">
+            <form action="{{ route('roles.update', $edit->id) }}" method="post">
                 @csrf
                 @method('PUT')
-                <label for="" class="form-label">Nama Kategori</label>
-                <input type="text" class="form-control" name="nama_kategori" value="{{ $role->name }}">
+                <label for="" class="form-label">Nama</label>
+                <input type="text" class="form-control" name="name" value="{{ $edit->name }}">
 
 
                 <button type="submit" class="btn btn-primary mt-2">Kirim</button>

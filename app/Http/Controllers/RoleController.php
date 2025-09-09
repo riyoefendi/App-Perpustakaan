@@ -35,7 +35,7 @@ class RoleController extends Controller
             'name' => $request->name,
         ]);
         Alert::success('Berhasil', 'data berhasil ditambah');
-        return redirect()->to('role');
+        return redirect()->to('roles');
     }
 
     /**
@@ -64,7 +64,7 @@ class RoleController extends Controller
         $roles->name = $request->name;
         $roles->save();
         Alert::success('Berhasil', 'data berhasil diubah');
-        return redirect()->to('role');
+        return redirect()->to('roles');
     }
 
     /**
@@ -74,6 +74,6 @@ class RoleController extends Controller
     {
         Roles::find($id)->delete();
         Alert::success('Berhasil', 'data berhasil dihapus');
-        return redirect()->to('role');
+        return redirect()->to('roles');
     }
 }

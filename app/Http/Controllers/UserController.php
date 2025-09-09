@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Http\Controllers\Roles;
 use Illuminate\Http\Request;
 use RealRashid\SweetAlert\Facades\Alert;
 
@@ -51,7 +52,8 @@ class UserController extends Controller
      */
     public function edit(string $id)
     {
-        $edit = User::find($id);
+        $edit = Roles::get();
+        $user = User::find($id);
         return view('admin.role.edit', compact('edit'));
     }
 
@@ -78,4 +80,19 @@ class UserController extends Controller
         Alert::success('Berhasil', 'Users Berhasil Dihapus');
         return redirect()->to('user');
     }
+
+    public function editRoles()
+    {
+        $roles = Roles::get();
+        return view('admin.user.add_role', compact('roles'));
+    }
+
+    public function updateRoles(Request $request, $id)
+    {
+        $user = User::find($id);
+        $user->roles()->sync($request->roles ?? []);
+        Alert::success('Berhasil', 'Users Berhasil Ditambah');
+        return redirect()->to('user');
+    }
+
 }
